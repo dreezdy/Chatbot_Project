@@ -41,7 +41,7 @@ with st.sidebar:
 
 
 chat_id = st.session_state.chat_id
-if chat_id and not db.chat_exists(DB_PATH, owner, chat_id):
+if chat_id and not db.chats_exists(DB_PATH, owner, chat_id):
     chat_id = None
     st.session_state.chat_id = None
 
