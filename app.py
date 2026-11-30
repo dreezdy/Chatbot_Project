@@ -73,10 +73,10 @@ if prompt:
         st.session_state.chat_id = chat_id
     db.add_message(DB_PATH, owner, chat_id, "user", prompt)
     history = db.messages(DB_PATH, owner, chat_id)
-    with st.chat_message("user", avatar=":material/person"):
+    with st.chat_message("user"):
         st.markdown(prompt)
 
-    with st.chat_message("assistant", avatar=":material/support_agent:"):
+    with st.chat_message("assistant"):
         try:
             # Streamlit renders tokens as the model generates them
             response = st.write_stream(stream_reply(BASE_URL, DEFAULT_MODEL, history[-20:], 0.4))
