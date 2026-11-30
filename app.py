@@ -24,7 +24,7 @@ db.init_db(DB_PATH)
 # Educational local app: the browser session ID is NOT secure authentication.
 if "owner" not in st.session_state:
     st.session_state.owner = str(uuid.uuid4())
-if "chat_id" not in session_state:
+if "chat_id" not in st.session_state:
     st.session_state.chat_id = None
 
 owner = st.session_state.owner
