@@ -1,0 +1,10 @@
+venv/
+.venv/
+env/
+.env
+*.db
+*.sqlite3
+__pycache__/
+.DS.Store
+.vscode/
+*.key
