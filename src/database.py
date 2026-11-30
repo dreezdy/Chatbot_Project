@@ -61,7 +61,7 @@ def chats_exists(path, owner, chat_id):
         ).fetchone() is not None
 
 
-def rename_chat(path, owner, chat_id, new_title):
+def rename_chat(path, owner, chat_id, title):
     if not title.strip():
         return
     with _connect(path) as conn:

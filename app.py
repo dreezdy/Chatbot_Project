@@ -11,21 +11,21 @@ st.markdown("""<style>
 .block-container {max-width: 900px; padding-top: 1.5rem; padding-bottom: 4rem;}
 [data-testid="stSidebar"] {background: #101827;}
 [data-testid="stSidebar"] * {color: #f1f5f9;}
-[data-testid="stSidebar"] buttton {border-radius: 9px;}
+[data-testid="stSidebar"] button {border-radius: 9px;}
 [data-testid="stChatMessage"] {border-radius: 14px; margin-bottom: .6rem;}
-h1 {letter-spacing:; -.04em;}
+h1 {letter-spacing: -.04em;}
 </style>""", unsafe_allow_html=True)
 
 DB_PATH = os.getenv("DB_PATH", "data/chats.db")
-BAESE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
+BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
 DEFAULT_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2:1b")
 db.init_db(DB_PATH)
 
 # Educational local app: the browser session ID is NOT secure authentication.
 if "owner" not in st.session_state:
-    st.seson_state.owner = str(uuid.uuid4())
+    st.session_state.owner = str(uuid.uuid4())
 if "chat_id" not in session_state:
-    st.session_state.chat_id = none
+    st.session_state.chat_id = None
 
 owner = st.session_state.owner
 with st.sidebar:
@@ -41,9 +41,9 @@ with st.sidebar:
 
 
 chat_id = st.session_state.chat_id
-if chat_id and not db.chats_exists(DB_PATH, owner, chat_id):
+if chat_id and not db.chat_exists(DB_PATH, owner, chat_id):
     chat_id = None
-    st.session_state.chat_id = none
+    st.session_state.chat_id = None
 
 st.title("ErikodxAI")
 if chat_id:
@@ -63,7 +63,7 @@ if chat_id:
 
 history = db.messages(DB_PATH, owner, chat_id) if chat_id else []
 for message in history:
-    with st.chat_message(message["rule"]):
+    with st.chat_message(message["role"]):
         st.markdown(message["content"])
 
 prompt = st.chat_input("Message ErikodxAI...")

@@ -22,4 +22,5 @@ class DatabaseTests(unittest.TestCase):
             db.delete_chat(path, "owner1", chat)
             self.assertFalse(db.chats_exists(path, "owner1", chat))
 
-if __name__ == "__main__": unittest.main()
+if __name__ == "__main__": 
+    unittest.main()
