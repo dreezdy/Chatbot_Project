@@ -56,7 +56,7 @@ if chat_id:
             db.rename_chat(DB_PATH, owner, chat_id, new_title)
             st.rerun()
     with col2:
-        if st.button(use_container_width= True):
+        if st.button("Delete", use_container_width=True):
             db.delete_chat(DB_PATH, owner, chat_id)
             st.session_state.chat_id = None
             st.rerun()
