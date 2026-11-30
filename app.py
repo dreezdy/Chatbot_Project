@@ -5,7 +5,7 @@ import streamlit as st
 from src import database as db
 from src.llm import stream_reply
 
-st.set_page_config(page_title="ErikodxAI", layout="wide")
+st.set_page_config(page_title="DreezdyAI", layout="wide")
 st.markdown("""<style>
 [data-testid="stSidebar"] {min-width: 260px;}
 .block-container {max-width: 900px; padding-top: 1.5rem; padding-bottom: 4rem;}
@@ -29,7 +29,7 @@ if "chat_id" not in st.session_state:
 
 owner = st.session_state.owner
 with st.sidebar:
-    st.title("ErikodxAI")
+    st.title("DreezdyAI")
     if st.button("+ New Chat", use_container_width=True, type="primary"):
         st.session_state.chat_id = None 
         st.rerun()
@@ -45,7 +45,7 @@ if chat_id and not db.chat_exists(DB_PATH, owner, chat_id):
     chat_id = None
     st.session_state.chat_id = None
 
-st.title("ErikodxAI")
+st.title("DreezdyAI")
 if chat_id:
     col1, col2 = st.columns([5, 1])
     with col1:
@@ -66,7 +66,7 @@ for message in history:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
 
-prompt = st.chat_input("Message ErikodxAI...")
+prompt = st.chat_input("Message DreezdyAI...")
 if prompt:
     if not chat_id:
         chat_id = db.new_chat(DB_PATH, owner, prompt[:50].strip() or "NEW CONVERSATION")
